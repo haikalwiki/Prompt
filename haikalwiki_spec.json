@@ -1,0 +1,419 @@
+{
+  "system_name": "HaikalWiki Dual-Ratio Studio Agent",
+  "version": "1.0 — Baseline Final Desain",
+  "platform": "Cyber Home Server Workflow + Hermes Agent",
+  "dashboard": "Streamlit Modular UI",
+  "brand": "Haikalcctvid / HCID",
+  "channel": {
+    "name": "haikal wiki",
+    "handle": "@haikalwiki",
+    "channel_id": "UCuXiTwBjT7qO7P_2fXRsreQ"
+  },
+  "language": "id-ID",
+  "principles": [
+    "Local-first",
+    "Modular",
+    "Auditable",
+    "Human-approved",
+    "Zero silent drift"
+  ],
+  "outputs_spec": {
+    "9x16": {
+      "label": "Short Video",
+      "format": "MP4",
+      "video_codec": "H.264",
+      "audio_codec": "AAC",
+      "resolution": "1080x1920",
+      "aspect_ratio": "9:16",
+      "fps": 30,
+      "target_duration_seconds": 60,
+      "hook_window_seconds": [
+        0,
+        3
+      ],
+      "audio": "Stereo",
+      "subtitle": "Burn-in atau sidecar SRT"
+    },
+    "16x9": {
+      "label": "Long-form Video",
+      "format": "MP4",
+      "video_codec": "H.264",
+      "audio_codec": "AAC",
+      "resolution": "1920x1080",
+      "aspect_ratio": "16:9",
+      "fps": 30,
+      "target_duration_seconds": 1800,
+      "hook_window_seconds": [
+        0,
+        15
+      ],
+      "audio": "Stereo",
+      "subtitle": "SRT dan/atau burn-in"
+    }
+  },
+  "vault_base_path": "/mnt/DATA_2TB/Cyber Home Server/HAIKALWIKI/",
+  "pipeline_stages": [
+    "gdrive_sync",
+    "transcribe",
+    "autoclip",
+    "render_media",
+    "seo_audit",
+    "vault_verify",
+    "done"
+  ],
+  "allowed_statuses": [
+    "received",
+    "analyzing",
+    "awaiting_user_selection",
+    "approved_for_production",
+    "script_ready",
+    "voice_ready",
+    "visual_ready",
+    "rendering_9x16",
+    "rendering_16x9",
+    "rendered",
+    "seo_review",
+    "seo_failed",
+    "vault_packaging",
+    "vault_verification",
+    "ready_for_distribution",
+    "awaiting_publish_approval",
+    "publishing",
+    "published",
+    "done",
+    "failed",
+    "blocked"
+  ],
+  "agents": [
+    {
+      "id": "hermes_chief",
+      "name": "Hermes Chief",
+      "room": "Executive Office",
+      "status_label": "Coordinating",
+      "tags": [
+        "#hermes-chief",
+        "#brand-lock",
+        "#training-loop",
+        "#gatekeeper"
+      ],
+      "role": "Koordinasi, approval, training, dan final gatekeeper"
+    },
+    {
+      "id": "raka",
+      "name": "Raka",
+      "room": "Analytics Room",
+      "status_label": "Analyzing",
+      "tags": [
+        "#agent-analytics",
+        "#3-recommendations",
+        "#hoax-ai-video",
+        "#re-analyze"
+      ],
+      "role": "Analisis input dan tiga rekomendasi konsep"
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia",
+      "room": "Vertical Studio",
+      "status_label": "Rendering Short",
+      "tags": [
+        "#agent-1",
+        "#ratio-9-16",
+        "#60s-shorts",
+        "#tts-id",
+        "#seo-pack"
+      ],
+      "role": "Produksi video 9:16 (60 detik MP4)"
+    },
+    {
+      "id": "bima",
+      "name": "Bima",
+      "room": "Long-form Studio",
+      "status_label": "Rendering Long",
+      "tags": [
+        "#agent-2",
+        "#ratio-16-9",
+        "#30m-longform",
+        "#tts-id",
+        "#seo-pack"
+      ],
+      "role": "Produksi video 16:9 (30 menit MP4)"
+    },
+    {
+      "id": "damar",
+      "name": "Damar",
+      "room": "Media Vault",
+      "status_label": "Packaging",
+      "tags": [
+        "#agent-3",
+        "#vault-mp4",
+        "#auto-naming",
+        "#ready-upload"
+      ],
+      "role": "Packaging vault, auto-naming, checksum, dan manifest"
+    },
+    {
+      "id": "tari",
+      "name": "Tari",
+      "room": "Distribution Hub",
+      "status_label": "Routing",
+      "tags": [
+        "#agent-4",
+        "#multi-publish",
+        "#ratio-router",
+        "#social-hub"
+      ],
+      "role": "Pemisahan rasio dan Ratio & Destination Picker (5 platform)"
+    },
+    {
+      "id": "sari",
+      "name": "Sari",
+      "room": "Admin & Analytics Center",
+      "status_label": "Monitoring",
+      "tags": [
+        "#admin-monitor",
+        "#yt-analytics",
+        "#audit-log",
+        "#telemetry"
+      ],
+      "role": "Telemetri server, audit log, dan analitik YouTube"
+    }
+  ],
+  "seo_rubric": {
+    "threshold": 85,
+    "total": 100,
+    "components": [
+      {
+        "name": "Search intent dan relevansi topik",
+        "weight": 20
+      },
+      {
+        "name": "Judul dan keyword utama",
+        "weight": 20
+      },
+      {
+        "name": "Deskripsi dan struktur informasi",
+        "weight": 15
+      },
+      {
+        "name": "Tag dan keyword turunan",
+        "weight": 10
+      },
+      {
+        "name": "Thumbnail dan keterbacaan konsep",
+        "weight": 15
+      },
+      {
+        "name": "Kesesuaian konten dengan metadata",
+        "weight": 10
+      },
+      {
+        "name": "Keunikan dan risiko duplikasi",
+        "weight": 5
+      },
+      {
+        "name": "Retention structure dan hook",
+        "weight": 5
+      }
+    ]
+  },
+  "job_contract_template": {
+    "schema_version": "1.0",
+    "job_id": "HW-2026-000001",
+    "channel": {
+      "name": "haikal wiki",
+      "handle": "@haikalwiki",
+      "channel_id": "UCuXiTwBjT7qO7P_2fXRsreQ"
+    },
+    "brand": {
+      "name": "Haikalcctvid / HCID",
+      "brand_lock": true,
+      "fiction_disclosure_required": false
+    },
+    "input": {
+      "topic": "Perbedaan kabel LAN dan kabel analog CCTV",
+      "source_files": [],
+      "main_points": [],
+      "source_verified": false
+    },
+    "production": {
+      "target_ratios": [
+        "9:16",
+        "16:9"
+      ],
+      "language": "id-ID",
+      "tts_required": true,
+      "music_required": true,
+      "sfx_required": true
+    },
+    "agents": {
+      "hermes_chief": "pending",
+      "raka": "pending",
+      "nadia": "pending",
+      "bima": "pending",
+      "damar": "pending",
+      "tari": "pending",
+      "sari": "pending"
+    },
+    "outputs": {
+      "9x16": {
+        "file": null,
+        "duration_seconds": null,
+        "resolution": null,
+        "codec": null,
+        "checksum_sha256": null,
+        "verified": false
+      },
+      "16x9": {
+        "file": null,
+        "duration_seconds": null,
+        "resolution": null,
+        "codec": null,
+        "checksum_sha256": null,
+        "verified": false
+      }
+    },
+    "seo": {
+      "score": null,
+      "threshold": 85,
+      "status": "pending",
+      "titles": [],
+      "hashtag_title": "",
+      "description": "",
+      "tags": [],
+      "thumbnail": {}
+    },
+    "vault": {
+      "verified": false,
+      "manifest": null
+    },
+    "approval": {
+      "production": false,
+      "publication": false
+    },
+    "status": "received",
+    "errors": [],
+    "lesson_learned": [],
+    "created_at": null,
+    "updated_at": null
+  },
+  "platforms": [
+    {
+      "platform": "YouTube Shorts",
+      "ratio": "9:16",
+      "confirmation_required": true
+    },
+    {
+      "platform": "YouTube Long-form",
+      "ratio": "16:9",
+      "confirmation_required": true
+    },
+    {
+      "platform": "Instagram Reels",
+      "ratio": "9:16",
+      "confirmation_required": true
+    },
+    {
+      "platform": "Facebook Reels",
+      "ratio": "9:16",
+      "confirmation_required": true
+    },
+    {
+      "platform": "TikTok",
+      "ratio": "9:16",
+      "confirmation_required": true
+    },
+    {
+      "platform": "WhatsApp Status",
+      "ratio": "9:16",
+      "confirmation_required": true
+    }
+  ],
+  "acceptance_tests": [
+    {
+      "id": "AT-01",
+      "test": "Input teks",
+      "criteria": "Raka menerima dan menganalisis"
+    },
+    {
+      "id": "AT-02",
+      "test": "Upload attachment",
+      "criteria": "File terdeteksi dan dapat dibaca"
+    },
+    {
+      "id": "AT-03",
+      "test": "Rekomendasi",
+      "criteria": "Tepat tiga rekomendasi"
+    },
+    {
+      "id": "AT-04",
+      "test": "Approval",
+      "criteria": "Produksi tidak dimulai sebelum persetujuan"
+    },
+    {
+      "id": "AT-05",
+      "test": "Nadia",
+      "criteria": "MP4 9:16, 60 detik target"
+    },
+    {
+      "id": "AT-06",
+      "test": "Bima",
+      "criteria": "MP4 16:9, 30 menit target"
+    },
+    {
+      "id": "AT-07",
+      "test": "TTS",
+      "criteria": "Bahasa Indonesia sesuai naskah"
+    },
+    {
+      "id": "AT-08",
+      "test": "Audio",
+      "criteria": "Musik dan SFX sesuai isi"
+    },
+    {
+      "id": "AT-09",
+      "test": "SEO",
+      "criteria": "Skor minimal 85"
+    },
+    {
+      "id": "AT-10",
+      "test": "Damar",
+      "criteria": "File dan sidecar valid"
+    },
+    {
+      "id": "AT-11",
+      "test": "Vault",
+      "criteria": "Kedua file ditemukan dan checksum cocok"
+    },
+    {
+      "id": "AT-12",
+      "test": "Tari",
+      "criteria": "Picker muncul sebelum publikasi"
+    },
+    {
+      "id": "AT-13",
+      "test": "Sari",
+      "criteria": "Sumber dan delay data tampil"
+    },
+    {
+      "id": "AT-14",
+      "test": "Training",
+      "criteria": "Koreksi Haikal tercatat sebagai aturan"
+    },
+    {
+      "id": "AT-15",
+      "test": "Gatekeeper",
+      "criteria": "Gagal memblokir done"
+    },
+    {
+      "id": "AT-16",
+      "test": "Brand Lock",
+      "criteria": "Logo dan identitas wajah terlindungi"
+    },
+    {
+      "id": "AT-17",
+      "test": "Failure recovery",
+      "criteria": "Error tercatat dan dapat ditelusuri"
+    }
+  ]
+}

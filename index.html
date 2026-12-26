@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaikalWiki Dual-Ratio Studio Agent — Spesifikasi v1.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">HW</div>
+        <div>
+          <h1>HaikalWiki Studio</h1>
+          <p>@haikalwiki &bull; v1.0</p>
+        </div>
+      </div>
+      <ul class="nav-menu">
+        <li><a class="nav-link active" data-target="command-center">Command Center</a></li>
+        <li><a class="nav-link" data-target="agents">Agent Roster (7)</a></li>
+        <li><a class="nav-link" data-target="pipeline">Pipeline &amp; Dual-Ratio</a></li>
+        <li><a class="nav-link" data-target="seo-engine">SEO Scoring Engine</a></li>
+        <li><a class="nav-link" data-target="distribution">Distribution Hub</a></li>
+        <li><a class="nav-link" data-target="contract">JSON Contract &amp; Tests</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <strong>Haikalcctvid / HCID</strong>
+          <span style="color:var(--text-muted);font-size:0.85rem;"> &mdash; Channel ID: UCuXiTwBjT7qO7P_2fXRsreQ</span>
+        </div>
+        <div class="status-badges">
+          <span class="badge ok">Server: Local-First</span>
+          <span class="badge ok">Hermes: Ready</span>
+          <span class="badge lock">Brand Lock: ON</span>
+          <span class="badge" id="spec-status">Spec JSON: Loaded</span>
+        </div>
+      </header>
+
+      <!-- Section 1: Command Center -->
+      <section id="command-center" class="section active">
+        <h2 class="section-title">Command Center</h2>
+        <p class="section-subtitle">Masukkan ide, topik, atau instruksi produksi video untuk dianalisa oleh Raka (3 Rekomendasi).</p>
+
+        <div class="card">
+          <h3>Input Utama (Hermes Chief &rarr; Raka)</h3>
+          <div class="input-row" style="margin-top:0.75rem;">
+            <input type="text" id="idea-input" placeholder="Masukkan ide, topik, atau instruksi produksi video..." />
+            <button class="btn" onclick="simulateRaka()">Analisa (Raka)</button>
+          </div>
+          <div id="raka-output"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Short Video (9:16 — Nadia)</h3>
+            <p>Target: <strong>60 detik</strong> &bull; MP4 (H.264 / AAC) &bull; 1080 &times; 1920 @ 30 fps &bull; Hook 0&ndash;3 detik &bull; TTS Indonesia + SFX.</p>
+          </div>
+          <div class="card">
+            <h3>Long-form Video (16:9 — Bima)</h3>
+            <p>Target: <strong>30 menit</strong> &bull; MP4 (H.264 / AAC) &bull; 1920 &times; 1080 @ 30 fps &bull; Hook 0&ndash;15 detik &bull; Bab &amp; Timestamp lengkap.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Agent Roster -->
+      <section id="agents" class="section">
+        <h2 class="section-title">Virtual Office &amp; Agent Roster</h2>
+        <p class="section-subtitle">Tujuh peran inti dalam HaikalWiki Dual-Ratio Studio Agent.</p>
+        <div id="agent-roster-grid" class="grid-3"></div>
+      </section>
+
+      <!-- Section 3: Pipeline -->
+      <section id="pipeline" class="section">
+        <h2 class="section-title">Pipeline Produksi &amp; Vault</h2>
+        <p class="section-subtitle">Alur wajib dari input hingga status final <code>done</code>.</p>
+        <div class="card">
+          <pre>USER INPUT &rarr; HERMES CHIEF &rarr; RAKA (3 Rekomendasi) &rarr; USER APPROVAL
+     &rarr; NADIA (9:16/60s) &amp; BIMA (16:9/30m)
+     &rarr; DAMAR (Vault Packaging &amp; SHA-256)
+     &rarr; TARI (Ratio &amp; Destination Picker)
+     &rarr; SARI (Telemetry &amp; YouTube Analytics)
+     &rarr; HERMES FINAL GATEKEEPER &rarr; DONE</pre>
+        </div>
+        <div class="card">
+          <h3>Tahap Wajib Cyber Home Server</h3>
+          <p><span class="tag">gdrive_sync</span> &rarr; <span class="tag">transcribe</span> &rarr; <span class="tag">autoclip</span> &rarr; <span class="tag">render_media</span> &rarr; <span class="tag">seo_audit</span> &rarr; <span class="tag">vault_verify</span> &rarr; <span class="tag">done</span></p>
+        </div>
+      </section>
+
+      <!-- Section 4: SEO Scoring Engine -->
+      <section id="seo-engine" class="section">
+        <h2 class="section-title">SEO Scoring Rubric (Gate &ge; 85/100)</h2>
+        <p class="section-subtitle">Evaluasi internal sebelum job diizinkan masuk status <code>done</code>.</p>
+        <div class="card">
+          <div id="seo-rubric-inputs"></div>
+          <hr style="border-color:var(--border);margin:1rem 0;" />
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Skor Total: <span id="seo-total-score">0/100</span></strong>
+            <span class="badge ok" id="seo-total-status">-</span>
+          </div>
+          <div class="score-bar"><div class="score-fill" id="seo-score-fill"></div></div>
+        </div>
+      </section>
+
+      <!-- Section 5: Distribution Hub -->
+      <section id="distribution" class="section">
+        <h2 class="section-title">Distribution Hub (Tari)</h2>
+        <p class="section-subtitle">Publikasi tidak pernah otomatis. Wajib konfirmasi rasio dan tujuan.</p>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Platform Tujuan</th><th>Rasio</th><th>Konfirmasi</th></tr>
+            </thead>
+            <tbody id="platform-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 6: JSON Contract & Tests -->
+      <section id="contract" class="section">
+        <h2 class="section-title">Skema JSON &amp; Acceptance Test</h2>
+        <div class="card">
+          <h3>Kontrak JSON Job (schema_version: 1.0)</h3>
+          <pre id="json-contract-preview"></pre>
+        </div>
+        <div class="card table-wrap">
+          <h3>Acceptance Tests (AT-01 s.d. AT-17)</h3>
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Pengujian</th><th>Kriteria Lulus</th></tr>
+            </thead>
+            <tbody id="tests-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
